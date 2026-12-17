@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ser 动词变形练习 · AULA PLUS</title>
+  <script>
+    try {
+      if (localStorage.getItem("aula-plus-theme") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- 最顶端固定导航栏 -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">
+        <img src="../img/001_logo.png" alt="AULA PLUS Logo" class="nav-logo">
+        <span>AULA PLUS</span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="index.html">主页菜单</a>
+          <a href="ser.html" class="active">ser 练习</a>
+          <a href="#" class="nav-reserved" onclick="comingSoon(event, '动词 estar 用法练习')">estar 练习</a>
+          <a href="#" class="nav-reserved" onclick="comingSoon(event, '名词阴阳性与单复数')">名词性数</a>
+        </div>
+        <!-- 太阳 / 月亮主题切换开关 -->
+        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="切换明暗模式">
+          <span class="toggle-track">
+            <span class="toggle-thumb">
+              <span class="icon-sun">☀️</span>
+              <span class="icon-moon">🌙</span>
+            </span>
+          </span>
+          <span class="toggle-label" id="theme-label">莫兰迪</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主内容区 -->
+  <main class="container">
+    <div class="header-wrap">
+      <div class="header-actions">
+        <span class="header-badge">Unidad 01 · Spanish A1</span>
+        <a href="index.html" class="back-home-btn">← 返回主菜单</a>
+      </div>
+      <h1>动词 ser（是）变形练习</h1>
+    </div>
+
+    <!-- 学生姓名与得分统计 -->
+    <div class="student-bar">
+      <div class="name-box">
+        <label for="student-name"><strong>学生姓名：</strong></label>
+        <input type="text" id="student-name" placeholder="请输入你的名字">
+      </div>
+      <div class="score-badge">
+        已完成：<span id="done-count">0</span> / 6 题 ｜ 首次答对：<span id="score-count">0</span> / 6 题
+      </div>
+    </div>
+
+    <!-- 可折叠的语法小抄（默认隐藏） -->
+    <section class="grammar-box" id="grammar-box">
+      <div class="grammar-header">
+        <button type="button" class="grammar-toggle-btn" id="grammar-toggle-btn" onclick="toggleGrammar()">
+          <span id="grammar-btn-text">💡 需要提示？点击打开「ser 语法小抄」</span>
+          <span class="grammar-chevron" id="grammar-chevron">▼</span>
+        </button>
+      </div>
+      <div class="grammar-content" id="grammar-content">
+        <p class="grammar-desc">
+          动词 <b>ser</b> 表示“是”，用于描述<b>本质、身份、职业、国籍/来源、性格特征</b>等不易改变的属性。
+        </p>
+        <div class="conj-grid">
+          <div class="conj-pill">yo → <b>soy</b> <span>(我是)</span></div>
+          <div class="conj-pill">tú → <b>eres</b> <span>(你是)</span></div>
+          <div class="conj-pill">él / ella / usted → <b>es</b> <span>(他/她/您是)</span></div>
+          <div class="conj-pill">nosotros / as → <b>somos</b> <span>(我们是)</span></div>
+          <div class="conj-pill">vosotros / as → <b>sois</b> <span>(你们是)</span></div>
+          <div class="conj-pill">ellos / ellas / ustedes → <b>son</b> <span>(他/她/您们是)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 道练习题 -->
+    <section id="quiz-list">
+      <!-- Q1 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">1</span>
+          <span>Yo</span>
+          <input type="text" class="q-input" id="q1" placeholder="ser" onkeydown="if(event.key==='Enter') checkAnswer(1)">
+          <span>estudiante de español. （我是西班牙语学生。）</span>
+          <button class="check-btn" onclick="checkAnswer(1)">Check</button>
+        </div>
+        <div class="feedback" id="fb1"></div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">2</span>
+          <span>¿De dónde</span>
+          <input type="text" class="q-input" id="q2" placeholder="ser" onkeydown="if(event.key==='Enter') checkAnswer(2)">
+          <span>tú? （你是哪里人？）</span>
+          <button class="check-btn" onclick="checkAnswer(2)">Check</button>
+        </div>
+        <div class="feedback" id="fb2"></div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">3</span>
+          <span>María</span>
+          <input type="text" class="q-input" id="q3" placeholder="ser" onkeydown="if(event.key==='Enter') checkAnswer(3)">
+          <span>muy simpática. （María 非常友好。）</span>
+          <button class="check-btn" onclick="checkAnswer(3)">Check</button>
+        </div>
+        <div class="feedback" id="fb3"></div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">4</span>
+          <span>Nosotros</span>
+          <input type="text" class="q-input" id="q4" placeholder="ser" onkeydown="if(event.key==='Enter') checkAnswer(4)">
+          <span>de China. （我们来自中国。）</span>
+          <button class="check-btn" onclick="checkAnswer(4)">Check</button>
+        </div>
+        <div class="feedback" id="fb4"></div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">5</span>
+          <span>Vosotros</span>
+          <input type="text" class="q-input" id="q5" placeholder="ser" onkeydown="if(event.key==='Enter') checkAnswer(5)">
+          <span>mis mejores amigos. （你们是我最好的朋友。）</span>
+          <button class="check-btn" onclick="checkAnswer(5)">Check</button>
+        </div>
+        <div class="feedback" id="fb5"></div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">6</span>
+          <span>Carlos y Ana</span>
+          <input type="text" class="q-input" id="q6" placeholder="ser" onkeydown="if(event.key==='Enter') checkAnswer(6)">
+          <span>médicos. （Carlos 和 Ana 是医生。）</span>
+          <button class="check-btn" onclick="checkAnswer(6)">Check</button>
+        </div>
+        <div class="feedback" id="fb6"></div>
+      </div>
+    </section>
+
+    <div class="tip">做完所有题目后，请确认顶部已填写姓名，截图整个页面发给老师即可。</div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <p>Copyright &copy; 2026 <strong>郭文娟</strong> · AULA PLUS 西班牙语互动课堂</p>
+  </footer>
+
+  <script>
+    // ====== 主题切换逻辑 ======
+    function applyTheme(theme) {
+      const labelEl = document.getElementById("theme-label");
+      if (theme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        labelEl.textContent = "电影感";
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        labelEl.textContent = "莫兰迪";
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const nextTheme = isDark ? "light" : "dark";
+      applyTheme(nextTheme);
+      try {
+        localStorage.setItem("aula-plus-theme", nextTheme);
+      } catch (e) {}
+    }
+
+    if (document.documentElement.getAttribute("data-theme") === "dark") {
+      document.getElementById("theme-label").textContent = "电影感";
+    }
+
+    // ====== 语法小抄折叠开关 ======
+    function toggleGrammar() {
+      const box = document.getElementById("grammar-box");
+      const btnText = document.getElementById("grammar-btn-text");
+      const isOpen = box.classList.toggle("is-open");
+      if (isOpen) {
+        btnText.textContent = "📖 正在查看「ser 语法小抄」（点击收起）";
+      } else {
+        btnText.textContent = "💡 需要提示？点击打开「ser 语法小抄」";
+      }
+    }
+
+    function comingSoon(event, title) {
+      event.preventDefault();
+      alert(`🚧「${title}」练习正在制作中，敬请期待！`);
+    }
+
+    // ====== 做题批改逻辑 ======
+    const quizData = {
+      1: { ans: "soy", exp: "主语是 Yo（我），对应变位 soy；表示身份/职业用 ser。" },
+      2: { ans: "eres", exp: "主语是 tú（你），对应变位 eres；询问来自哪里用 ser。" },
+      3: { ans: "es", exp: "María 是第三人称单数（ella），对应变位 es；描述性格特征用 ser。" },
+      4: { ans: "somos", exp: "主语是 Nosotros（我们），对应变位 somos；表示国籍/来源用 ser。" },
+      5: { ans: "sois", exp: "主语是 Vosotros（你们），对应变位 sois；表示人际关系用 ser。" },
+      6: { ans: "son", exp: "Carlos y Ana 是两个人，相当于复数 ellos，对应变位 son；表示职业用 ser。" }
+    };
+
+    const firstAttempt = {};
+
+    function checkAnswer(num) {
+      const inputEl = document.getElementById("q" + num);
+      const fbEl = document.getElementById("fb" + num);
+      const userVal = inputEl.value.trim().toLowerCase();
+      const correctVal = quizData[num].ans;
+      const expText = quizData[num].exp;
+
+      if (userVal === "") {
+        fbEl.textContent = "⚠️ 请先输入答案再点击 Check。";
+        fbEl.className = "feedback wrong";
+        return;
+      }
+
+      const isCorrect = (userVal === correctVal);
+
+      if (firstAttempt[num] === undefined) {
+        firstAttempt[num] = isCorrect;
+        updateScoreBoard();
+      }
+
+      inputEl.classList.remove("input-correct", "input-wrong");
+
+      if (isCorrect) {
+        fbEl.textContent = `✅ ¡Correcto! 解析：${expText}`;
+        fbEl.className = "feedback correct";
+        inputEl.classList.add("input-correct");
+      } else {
+        fbEl.textContent = `❌ 错误，正确答案是：${correctVal}。解析：${expText}`;
+        fbEl.className = "feedback wrong";
+        inputEl.classList.add("input-wrong");
+      }
+    }
+
+    function updateScoreBoard() {
+      const keys = Object.keys(firstAttempt);
+      const done = keys.length;
+      const correct = keys.filter(k => firstAttempt[k] === true).length;
+      document.getElementById("done-count").textContent = done;
+      document.getElementById("score-count").textContent = correct;
+    }
+  </script>
+
+</body>
+</html>
