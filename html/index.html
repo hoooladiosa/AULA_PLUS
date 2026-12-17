@@ -20,7 +20,7 @@
     <div class="nav-inner">
       <a href="index.html" class="nav-brand">
         <img src="../img/001_logo.png" alt="AULA PLUS Logo" class="nav-logo">
-        <span>AULA PLUS</span>
+        <span>Aprendiendo con Wenjuan</span>
       </a>
       <div class="nav-right">
         <div class="nav-links">
@@ -37,7 +37,7 @@
               <span class="icon-moon">🌙</span>
             </span>
           </span>
-          <span class="toggle-label" id="theme-label">莫兰迪</span>
+          <span class="toggle-label" id="theme-label">明</span>
         </button>
       </div>
     </div>
@@ -46,10 +46,13 @@
   <!-- 主目录容器 -->
   <main class="container menu-container">
     <section class="menu-hero">
-      <img src="../img/002_logo.png" alt="AULA PLUS 课堂标志" class="hero-logo">
-      <span class="header-badge">AULA INTERNACIONAL PLUS 1 · 课程目录</span>
-      <h1>西班牙语 A1 教材单元互动练习库</h1>
-      <p class="hero-subtitle">按照教材单元顺序整理，点击「Leer más」可查看每单元详细学习内容，点击按钮即可开始练习。</p>
+      <img src="../img/004_slide.png" alt="" class="hero-bg-img" aria-hidden="true">
+      <div class="hero-content">
+        <img src="../img/001_logo.png" alt="AULA PLUS 课堂标志" class="hero-logo">
+        <span class="header-badge">AULA INTERNACIONAL PLUS 1 · 课程目录</span>
+        <h1>西班牙语 A1 教材单元互动练习库</h1>
+        <p class="hero-subtitle">按照教材单元顺序整理，点击「Leer más」可查看每单元详细学习内容，点击按钮即可开始练习。</p>
+      </div>
     </section>
 
     <!-- 3x4 教材目录网格 -->
@@ -351,10 +354,10 @@
       const labelEl = document.getElementById("theme-label");
       if (theme === "dark") {
         document.documentElement.setAttribute("data-theme", "dark");
-        labelEl.textContent = "电影感";
+        labelEl.textContent = "暗";
       } else {
         document.documentElement.removeAttribute("data-theme");
-        labelEl.textContent = "莫兰迪";
+        labelEl.textContent = "明";
       }
     }
 
@@ -368,10 +371,9 @@
     }
 
     if (document.documentElement.getAttribute("data-theme") === "dark") {
-      document.getElementById("theme-label").textContent = "电影感";
+      document.getElementById("theme-label").textContent = "暗";
     }
 
-    // 卡片「Leer más」展开/收起切换
     function toggleCard(btn) {
       const card = btn.closest(".unit-card");
       const isExpanded = card.classList.toggle("is-expanded");

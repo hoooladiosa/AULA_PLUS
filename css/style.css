@@ -320,7 +320,7 @@ body::before {
 [data-theme="dark"] .icon-moon { display: inline; }
 
 /* =========================================
-   5. 主容器与教材目录网格 (index.html)
+   5. 主容器、手绘横幅与教材目录网格 (index.html)
    ========================================= */
 .container {
   width: 100%;
@@ -338,27 +338,57 @@ body::before {
   max-width: 1120px;
 }
 
+/* 横幅区：用 <img> 撑开 100% 原始比例，不裁切四角插画 */
 .menu-hero {
+  position: relative;
   text-align: center;
-  padding-bottom: 24px;
   margin-bottom: 26px;
-  border-bottom: 1px dashed var(--border-dashed);
+  border-radius: 16px;
+  border: 1px solid var(--border-main);
+  overflow: hidden;
+  background-color: var(--bg-subcard);
+}
+
+.hero-bg-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: filter 0.45s ease, opacity 0.45s ease;
+}
+
+/* 暗模式无需第二张 PNG：用 CSS 滤镜把亮底反转成影院黑并还原画笔颜色 */
+[data-theme="dark"] .hero-bg-img {
+  filter: invert(0.91) hue-rotate(180deg) saturate(1.15) brightness(0.85);
+}
+
+.hero-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 64px;
 }
 
 .hero-logo {
   display: block;
-  margin: 0 auto 14px auto;
-  max-height: 76px;
+  margin: 0 auto 8px auto;
+  max-height: 54px;
   width: auto;
-  border-radius: 12px;
+  border-radius: 10px;
   object-fit: contain;
 }
 
+.menu-hero h1 {
+  font-size: clamp(19px, 2.4vw, 25px);
+}
+
 .hero-subtitle {
-  margin: 10px auto 0 auto;
-  max-width: 600px;
+  margin: 8px auto 0 auto;
+  max-width: 560px;
   color: var(--text-muted);
-  font-size: 14.5px;
+  font-size: clamp(13px, 1.4vw, 14.5px);
 }
 
 /* 3列教材目录网格 */
@@ -896,6 +926,16 @@ h1 {
   }
 }
 
+@media (max-width: 820px) {
+  .hero-content {
+    padding: 14px 36px;
+  }
+  .hero-logo {
+    max-height: 44px;
+    margin-bottom: 6px;
+  }
+}
+
 @media (max-width: 640px) {
   .nav-links {
     display: none;
@@ -905,5 +945,17 @@ h1 {
   }
   .unit-grid {
     grid-template-columns: 1fr;
+  }
+  .hero-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.45;
+  }
+  .hero-content {
+    position: relative;
+    padding: 26px 16px;
   }
 }
