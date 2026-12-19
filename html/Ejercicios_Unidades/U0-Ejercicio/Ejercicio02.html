@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>区分辅音</title>
+  <script>
+    try {
+      if (localStorage.getItem("aula-plus-theme") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body>
+
+  <!-- 最顶端固定导航栏 -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="../../../index.html" class="nav-brand">
+        <img src="../../../img/001_logo.png" alt="AULA PLUS Logo" class="nav-logo">
+        <span>Aprendiendo con Wenjuan</span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="../../../index.html" class="active">🧭目录</a>
+          <a href="#">🔊语音</a>
+          <a href="#">🃏单词</a>
+          <a href="#">📖语法</a>
+          <a href="#">💬口语</a>
+        </div>
+        <!-- 太阳 / 月亮主题切换开关 -->
+        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="切换明暗模式">
+          <span class="toggle-track">
+            <span class="toggle-thumb">
+              <span class="icon-sun">☀️</span>
+              <span class="icon-moon">🌙</span>
+            </span>
+          </span>
+          <span class="toggle-label" id="theme-label">Claro</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主内容区 -->
+  <main class="container">
+    <div class="header-wrap">
+      <div class="header-actions">
+        <span class="header-badge">Fonética · 语音与拼读</span>
+        <a href="../U0-Ejercicio/index.html" class="back-home-btn">← 返回</a>
+      </div>
+      <h1>区分辅音</h1>
+    </div>
+
+    <!-- 学生姓名与得分统计 -->
+    <div class="student-bar">
+      <div class="name-box">
+        <label for="student-name"><strong>学生姓名：</strong></label>
+        <input type="text" id="student-name" placeholder="请输入你的名字">
+      </div>
+      <div class="score-badge">
+        已完成：<span id="done-count">0</span> / 12 题 ｜ 答对：<span id="score-count">0</span> / 12 题
+      </div>
+    </div>
+
+    <!-- 语音工具栏：语速切换 -->
+    <div class="phonetic-toolbar">
+      <span class="toolbar-hint">🎧（推荐电脑端 Edge / Chrome 浏览器，听不清可切换 0.7x 慢速）</span>
+      <div class="speed-control">
+        <span>语速：</span>
+        <button type="button" class="speed-btn" id="rate-slow" onclick="setRate(0.7, this)">🐢 0.7x 慢速</button>
+        <button type="button" class="speed-btn active" id="rate-normal" onclick="setRate(1.0, this)">🐇 1.0x 常速</button>
+      </div>
+    </div>
+
+    <!-- =====================================
+         练习： 听音辨词（辅音专项区分，共 12 题）
+         ===================================== -->
+    <section class="phonetic-section">
+      <h2 class="phonetic-section-title">听音辨词</h2>
+
+      <!-- 题 1：r vs rr -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">1</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('perro', this)">🔊 播放读音</button>
+          <div class="choice-group" data-qid="1">
+            <button type="button" class="choice-pill" onclick="selectChoice(1, 'pero', this)">pero (但是)</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(1, 'perro', this)">perro (狗)</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(1)">Check</button>
+        </div>
+        <div class="feedback" id="fb1"></div>
+      </div>
+
+      <!-- 题 2：p vs b -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">2</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('pata', this)">🔊 播放读音</button>
+          <div class="choice-group" data-qid="2">
+            <button type="button" class="choice-pill" onclick="selectChoice(2, 'pata', this)">pata (爪子/桌腿)</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(2, 'bata', this)">bata (浴袍)</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(2)">Check</button>
+        </div>
+        <div class="feedback" id="fb2"></div>
+      </div>
+
+      <!-- 题 3：词中 d vs 单 r -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">3</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('todo', this)">🔊 播放读音</button>
+          <div class="choice-group" data-qid="3">
+            <button type="button" class="choice-pill" onclick="selectChoice(3, 'todo', this)">todo (全部)</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(3, 'toro', this)">toro (公牛)</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(3)">Check</button>
+        </div>
+        <div class="feedback" id="fb3"></div>
+      </div>
+
+      <!-- 题 4：j vs g -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">4</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('majo', this)">🔊 播放读音</button>
+          <div class="choice-group" data-qid="4">
+            <button type="button" class="choice-pill" onclick="selectChoice(4, 'majo', this)">majo (随和/好看)</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(4, 'mago', this)">mago (魔术师)</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(4)">Check</button>
+        </div>
+        <div class="feedback" id="fb4"></div>
+      </div>
+
+      <!-- 题 5：t vs d -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">5</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('día', this)">🔊 播放读音</button>
+          <div class="choice-group" data-qid="5">
+            <button type="button" class="choice-pill" onclick="selectChoice(5, 'tía', this)">tía (阿姨/姑姑)</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(5, 'día', this)">día (天/日)</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(5)">Check</button>
+        </div>
+        <div class="feedback" id="fb5"></div>
+      </div>
+
+      <!-- 题 6：c(k) vs g -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">6</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('gasa', this)">🔊 播放读音</button>
+          <div class="choice-group" data-qid="6">
+            <button type="button" class="choice-pill" onclick="selectChoice(6, 'casa', this)">casa (房子)</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(6, 'gasa', this)">gasa (纱布)</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(6)">Check</button>
+        </div>
+        <div class="feedback" id="fb6"></div>
+      </div>
+
+      <!-- 题 7：s vs c(θ) -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">7</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('ciento', this)">🔊 播放读音</button>
+          <div class="choice-group" data-qid="7">
+            <button type="button" class="choice-pill" onclick="selectChoice(7, 'siento', this)">siento (我感到)</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(7, 'ciento', this)">ciento (一百)</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(7)">Check</button>
+        </div>
+        <div class="feedback" id="fb7"></div>
+      </div>
+
+      <!-- 题 8：n vs ñ -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">8</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('soñar', this)">🔊 播放读音</button>
+          <div class="choice-group" data-qid="8">
+            <button type="button" class="choice-pill" onclick="selectChoice(8, 'sonar', this)">sonar (响起)</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(8, 'soñar', this)">soñar (做梦)</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(8)">Check</button>
+        </div>
+        <div class="feedback" id="fb8"></div>
+      </div>
+
+      <!-- 题 9：l vs ll -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">9</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('pollo', this)">🔊 播放读音</button>
+          <div class="choice-group" data-qid="9">
+            <button type="button" class="choice-pill" onclick="selectChoice(9, 'polo', this)">polo (冰棍/极地)</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(9, 'pollo', this)">pollo (鸡肉)</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(9)">Check</button>
+        </div>
+        <div class="feedback" id="fb9"></div>
+      </div>
+
+      <!-- 题 10：单 r vs 双 rr（反向测试单 r） -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">10</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('caro', this)">🔊 播放读音</button>
+          <div class="choice-group" data-qid="10">
+            <button type="button" class="choice-pill" onclick="selectChoice(10, 'caro', this)">caro (昂贵的)</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(10, 'carro', this)">carro (推车/汽车)</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(10)">Check</button>
+        </div>
+        <div class="feedback" id="fb10"></div>
+      </div>
+
+      <!-- 题 11：词中 t vs d -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">11</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('moto', this)">🔊 播放读音</button>
+          <div class="choice-group" data-qid="11">
+            <button type="button" class="choice-pill" onclick="selectChoice(11, 'moto', this)">moto (摩托车)</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(11, 'modo', this)">modo (方式)</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(11)">Check</button>
+        </div>
+        <div class="feedback" id="fb11"></div>
+      </div>
+
+      <!-- 题 12：l vs 单 r -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">12</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('pala', this)">🔊 播放读音</button>
+          <div class="choice-group" data-qid="12">
+            <button type="button" class="choice-pill" onclick="selectChoice(12, 'pala', this)">pala (铲子)</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(12, 'para', this)">para (为了)</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(12)">Check</button>
+        </div>
+        <div class="feedback" id="fb12"></div>
+      </div>
+    </section>
+
+    <div class="tip">填写姓名并截图整个页面发给老师。</div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <p>Copyright &copy; 2026 <strong>GUO WENJUAN</strong> · 西语A1课程</p>
+  </footer>
+
+  <script>
+    // ====== 1. 主题切换逻辑 ======
+    function applyTheme(theme) {
+      const labelEl = document.getElementById("theme-label");
+      if (theme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        labelEl.textContent = "Oscuro";
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        labelEl.textContent = "Claro";
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const nextTheme = isDark ? "light" : "dark";
+      applyTheme(nextTheme);
+      try {
+        localStorage.setItem("aula-plus-theme", nextTheme);
+      } catch (e) {}
+    }
+
+    if (document.documentElement.getAttribute("data-theme") === "dark") {
+      document.getElementById("theme-label").textContent = "Oscuro";
+    }
+
+    // ====== 2. 西语语音合成引擎 (Web Speech API) ======
+    let currentRate = 1.0;
+    let cachedVoices = [];
+
+    function loadVoices() {
+      if ("speechSynthesis" in window) {
+        cachedVoices = window.speechSynthesis.getVoices();
+      }
+    }
+    loadVoices();
+    if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function setRate(rate, btn) {
+      currentRate = rate;
+      document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function speakWord(text, btnEl) {
+      if (!("speechSynthesis" in window)) {
+        alert("当前浏览器不支持在线语音朗读，请更换新版 Edge 或 Chrome 浏览器。");
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "es-ES";
+      utter.rate = currentRate;
+
+      const voices = cachedVoices.length ? cachedVoices : window.speechSynthesis.getVoices();
+      const esVoice = voices.find(v => v.lang === "es-ES") || voices.find(v => v.lang.startsWith("es"));
+      if (esVoice) utter.voice = esVoice;
+
+      document.querySelectorAll(".is-speaking").forEach(el => el.classList.remove("is-speaking"));
+      if (btnEl) {
+        btnEl.classList.add("is-speaking");
+        utter.onend = () => btnEl.classList.remove("is-speaking");
+        utter.onerror = () => btnEl.classList.remove("is-speaking");
+      }
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    // ====== 3. 12 道辅音听音辨词批改数据与逻辑 ======
+    const choiceData = {
+      1:  { ans: "perro",  exp: "这是 perro（狗），中间双写 rr 发多击大舌颤音；pero（但是）只有单 r，轻轻弹舌一次。" },
+      2:  { ans: "pata",   exp: "这是 pata。西语清辅音 p 不送气，听起来像轻读的 b，但声带完全不振动（bata 的 b 声带振动）。" },
+      3:  { ans: "todo",   exp: "这是 todo（全部）。元音间的 d 读作轻柔的浊擦音 [ð]（舌尖轻碰上齿背，不弹舌）；toro 的单 r 则会轻弹舌尖一下 [ɾ]。" },
+      4:  { ans: "majo",   exp: "这是 majo（随和/好看的）。j 发喉部带摩擦的气音 /x/（像“喝”）；而 mago 的 g 在元音间发柔和的浊音 [ɣ]，没有强烈摩擦。" },
+      5:  { ans: "día",    exp: "这是 día。词首 d 是浊辅音，声带明显振动；而西语清辅音 t 不送气，发音短促清脆（tía）。" },
+      6:  { ans: "gasa",   exp: "这是 gasa。g 在 a/o/u 前发浊音 /g/；c 在 a/o/u 前发不送气清音 /k/（casa）。" },
+      7:  { ans: "ciento", exp: "这是 ciento。在西班牙本土发音中，c+i 发咬舌音 /θ/，与平舌音 s（siento）不同（注：拉美地区两者均读 /s/）。" },
+      8:  { ans: "soñar",  exp: "这是 soñar。带波浪线的 ñ 发硬腭鼻音 /ɲ/（类似“捏”的声母），不同于普通鼻音 n（sonar）。" },
+      9:  { ans: "pollo",  exp: "这是 pollo。双写 ll 发硬腭音（接近“约/以”的摩擦感），而单写 l 发清晰的舌尖边音 /l/（polo）。" },
+      10: { ans: "caro",   exp: "这是 caro（昂贵的），词中单写 r 只轻轻弹舌一次（单击颤音）；双写 rr（carro）则会连续剧烈颤音。" },
+      11: { ans: "moto",   exp: "这是 moto（摩托车）。词中清辅音 t 短促清晰、不送气；而 modo 里的 d 在两个元音之间会弱化为轻微的咬舌浊音 [ð]。" },
+      12: { ans: "pala",   exp: "这是 pala（铲子）。l 发清晰的舌尖边音 /l/（气流从舌两侧流出）；而 para 里的单 r 是舌尖向上颚轻弹一下的颤音 [ɾ]。" }
+    };
+
+    const userSelections = {};
+    const firstAttempt = {};
+
+    function selectChoice(qid, val, btnEl) {
+      userSelections[qid] = val;
+      const group = btnEl.closest(".choice-group");
+      group.querySelectorAll(".choice-pill").forEach(b => b.classList.remove("is-selected"));
+      btnEl.classList.add("is-selected");
+    }
+
+    function checkChoice(qid) {
+      const fbEl = document.getElementById("fb" + qid);
+      const selected = userSelections[qid];
+      const data = choiceData[qid];
+
+      if (!selected) {
+        fbEl.textContent = "⚠️ 请先点击选择一个选项，再按 Check。";
+        fbEl.className = "feedback wrong";
+        return;
+      }
+
+      const isCorrect = (selected === data.ans);
+      if (firstAttempt[qid] === undefined) {
+        firstAttempt[qid] = isCorrect;
+        updateScoreBoard();
+      }
+
+      const group = document.querySelector(`.choice-group[data-qid="${qid}"]`);
+      group.querySelectorAll(".choice-pill").forEach(btn => {
+        btn.classList.remove("is-correct", "is-wrong");
+        if (btn.classList.contains("is-selected")) {
+          btn.classList.add(isCorrect ? "is-correct" : "is-wrong");
+        }
+      });
+
+      if (isCorrect) {
+        fbEl.textContent = `✅ ¡Correcto! 解析：${data.exp}`;
+        fbEl.className = "feedback correct";
+      } else {
+        fbEl.textContent = `❌ 错误，正确答案是：${data.ans}。解析：${data.exp}`;
+        fbEl.className = "feedback wrong";
+      }
+    }
+
+    function updateScoreBoard() {
+      const keys = Object.keys(firstAttempt);
+      const done = keys.length;
+      const correct = keys.filter(k => firstAttempt[k] === true).length;
+      document.getElementById("done-count").textContent = done;
+      document.getElementById("score-count").textContent = correct;
+    }
+  </script>
+
+</body>
+</html>

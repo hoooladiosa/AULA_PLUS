@@ -802,18 +802,19 @@ h1 {
   width: 26px;
   height: 26px;
   border-radius: 50%;
+  background: var(--q1); /* 默认兜底背景色 */
   color: #ffffff;
   font-weight: 700;
   font-size: 13px;
   flex-shrink: 0;
 }
 
-.question-item:nth-child(1) .q-num { background: var(--q1); }
-.question-item:nth-child(2) .q-num { background: var(--q2); }
-.question-item:nth-child(3) .q-num { background: var(--q3); }
-.question-item:nth-child(4) .q-num { background: var(--q4); }
-.question-item:nth-child(5) .q-num { background: var(--q5); }
-.question-item:nth-child(6) .q-num { background: var(--q6); }
+.question-item:nth-child(6n+1) .q-num { background: var(--q1); }
+.question-item:nth-child(6n+2) .q-num { background: var(--q2); }
+.question-item:nth-child(6n+3) .q-num { background: var(--q3); }
+.question-item:nth-child(6n+4) .q-num { background: var(--q4); }
+.question-item:nth-child(6n+5) .q-num { background: var(--q5); }
+.question-item:nth-child(6n+6) .q-num { background: var(--q6); }
 
 .q-input {
   width: 110px;
@@ -899,6 +900,196 @@ h1 {
   border-radius: 10px;
   margin-top: 22px;
   text-align: center;
+}
+
+/* =========================================
+   7.5 Fonética 通用模块样式
+   ========================================= */
+.phonetic-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-grammar);
+  border: 1px solid var(--border-main);
+  padding: 10px 16px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  font-size: 13.5px;
+  color: var(--text-grammar-title);
+}
+
+.speed-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.speed-btn {
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-main);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.speed-btn.active {
+  background: var(--score-bg);
+  color: var(--score-text);
+  border-color: var(--score-bg);
+}
+
+.phonetic-section {
+  margin-bottom: 28px;
+}
+
+.phonetic-section-title {
+  margin: 0 0 14px 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-title);
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border-dashed);
+}
+
+.syllable-group-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin: 14px 0 8px 0;
+}
+
+/* 可点击发声拼读矩阵 */
+.syllable-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(122px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.sound-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: var(--bg-subcard);
+  border: 1px solid var(--border-main);
+  border-radius: 12px;
+  padding: 10px 8px;
+  cursor: pointer;
+  color: var(--text-main);
+  box-shadow: var(--shadow-item);
+  transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sound-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--text-accent);
+  box-shadow: var(--shadow-item-hover);
+}
+
+.sound-card.is-speaking,
+.audio-play-btn.is-speaking {
+  border-color: var(--text-accent);
+  box-shadow: 0 0 0 3px rgba(224, 170, 88, 0.28);
+}
+
+.syl-main {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-accent);
+}
+
+.syl-ipa {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: monospace;
+}
+
+.syl-ex {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-top: 2px;
+}
+
+/* 播放按钮 */
+.audio-play-btn {
+  background: var(--bg-subcard);
+  color: var(--text-accent);
+  border: 1px solid var(--border-main);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.audio-play-btn:hover {
+  border-color: var(--text-accent);
+  transform: translateY(-1px);
+}
+
+/* 通用选项药丸（听音辨词 & 重音音节点击通用） */
+.choice-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choice-pill {
+  background: var(--bg-input);
+  color: var(--text-main);
+  border: 1.5px solid var(--border-main);
+  padding: 5px 14px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.choice-pill:hover {
+  border-color: var(--text-accent);
+}
+
+.choice-pill.is-selected {
+  background: var(--badge-bg);
+  color: var(--text-title);
+  border-color: var(--text-accent);
+}
+
+.choice-pill.is-correct {
+  background: var(--correct-bg);
+  color: var(--correct-text);
+  border-color: var(--correct-border);
+}
+
+.choice-pill.is-wrong {
+  background: var(--wrong-bg);
+  color: var(--wrong-text);
+  border-color: var(--wrong-border);
+}
+
+/* 拼写填空短输入框 */
+.word-fill {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.5px;
+}
+
+.q-input.short-input {
+  width: 64px;
+  margin-right: 3px;
 }
 
 /* =========================================

@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actividad 01 · 西班牙语字母表</title>
+  <script>
+    try {
+      if (localStorage.getItem("aula-plus-theme") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+  <!-- 最顶端固定导航栏 -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="../../index.html" class="nav-brand">
+        <img src="../../img/001_logo.png" alt="AULA PLUS Logo" class="nav-logo">
+        <span>Aprendiendo con Wenjuan</span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="../../index.html">🧭目录</a>
+          <a href="#" class="active">🔊语音</a>
+          <a href="#">🃏单词</a>
+          <a href="#">📖语法</a>
+          <a href="#">💬口语</a>
+        </div>
+        <!-- 太阳 / 月亮主题切换开关 -->
+        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="切换明暗模式">
+          <span class="toggle-track">
+            <span class="toggle-thumb">
+              <span class="icon-sun">☀️</span>
+              <span class="icon-moon">🌙</span>
+            </span>
+          </span>
+          <span class="toggle-label" id="theme-label">Claro</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主内容区 -->
+  <main class="container">
+    <div class="header-wrap">
+      <div class="header-actions">
+        <span class="header-badge">Fonética · Actividad 01</span>
+        <a href="../../index.html" class="back-home-btn">← 返回</a>
+      </div>
+      <h1>El abecedario · 西班牙语字母表</h1>
+    </div>
+
+    <!-- 学生姓名与得分统计 -->
+    <div class="student-bar">
+      <div class="name-box">
+        <label for="student-name"><strong>学生姓名：</strong></label>
+        <input type="text" id="student-name" placeholder="请输入你的名字">
+      </div>
+      <div class="score-badge">
+        已完成：<span id="done-count">0</span> / 6 题 ｜ 答对：<span id="score-count">0</span> / 6 题
+      </div>
+    </div>
+
+    <!-- 语音工具栏：语速切换 -->
+    <div class="phonetic-toolbar">
+      <span class="toolbar-hint">🎧 点击字母卡片听“字母名称 + 例词”发音（推荐 Edge / Chrome 浏览器）</span>
+      <div class="speed-control">
+        <span>语速：</span>
+        <button type="button" class="speed-btn" id="rate-slow" onclick="setRate(0.7, this)">🐢 0.7x 慢速</button>
+        <button type="button" class="speed-btn active" id="rate-normal" onclick="setRate(1.0, this)">🐇 1.0x 常速</button>
+      </div>
+    </div>
+
+    <!-- =====================================
+         第一部分：27 个官方字母 + 2 个双字母组合
+         ===================================== -->
+    <section class="phonetic-section">
+      <h2 class="phonetic-section-title">一、西班牙语字母表（点击听字母名称与例词）</h2>
+
+      <div class="syllable-group-label">27 个西班牙语官方字母（其中 5 个元音：a, e, i, o, u）</div>
+      <div class="syllable-grid">
+        <button type="button" class="sound-card" onclick="speakWord('amigo', this)">
+          <span class="syl-main">A a</span>
+          <span class="syl-ipa">a [元音]</span>
+          <span class="syl-ex">amigo (朋友)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('boda', this)">
+          <span class="syl-main">B b</span>
+          <span class="syl-ipa">be</span>
+          <span class="syl-ex">boda (婚礼)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('ce, cena', this)">
+          <span class="syl-main">C c</span>
+          <span class="syl-ipa">ce</span>
+          <span class="syl-ex">cena (晚餐)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('de, dos', this)">
+          <span class="syl-main">D d</span>
+          <span class="syl-ipa">de</span>
+          <span class="syl-ex">dos (二)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('e, español', this)">
+          <span class="syl-main">E e</span>
+          <span class="syl-ipa">e [元音]</span>
+          <span class="syl-ex">español (西语)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('efe, foto', this)">
+          <span class="syl-main">F f</span>
+          <span class="syl-ipa">efe</span>
+          <span class="syl-ex">foto (照片)</span>
+        </button>
+
+        <button type="button" class="sound-card" onclick="speakWord('gato', this)">
+          <span class="syl-main">G g</span>
+          <span class="syl-ipa">ge</span>
+          <span class="syl-ex">gato (猫)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('hache, hola', this)">
+          <span class="syl-main">H h</span>
+          <span class="syl-ipa">hache (不发音)</span>
+          <span class="syl-ex">hola (你好)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('i, isla', this)">
+          <span class="syl-main">I i</span>
+          <span class="syl-ipa">i [元音]</span>
+          <span class="syl-ex">isla (岛屿)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('jota, jamón', this)">
+          <span class="syl-main">J j</span>
+          <span class="syl-ipa">jota</span>
+          <span class="syl-ex">jamón (火腿)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('ka, kilo', this)">
+          <span class="syl-main">K k</span>
+          <span class="syl-ipa">ka</span>
+          <span class="syl-ex">kilo (公斤)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('ele, lunes', this)">
+          <span class="syl-main">L l</span>
+          <span class="syl-ipa">ele</span>
+          <span class="syl-ex">lunes (星期一)</span>
+        </button>
+
+        <button type="button" class="sound-card" onclick="speakWord('eme, mesa', this)">
+          <span class="syl-main">M m</span>
+          <span class="syl-ipa">eme</span>
+          <span class="syl-ex">mesa (桌子)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('ene, noche', this)">
+          <span class="syl-main">N n</span>
+          <span class="syl-ipa">ene</span>
+          <span class="syl-ex">noche (夜晚)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('eñe, España', this)">
+          <span class="syl-main">Ñ ñ</span>
+          <span class="syl-ipa">eñe [独有字母]</span>
+          <span class="syl-ex">España (西班牙)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('o, oso', this)">
+          <span class="syl-main">O o</span>
+          <span class="syl-ipa">o [元音]</span>
+          <span class="syl-ex">oso (熊)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('pe, peso', this)">
+          <span class="syl-main">P p</span>
+          <span class="syl-ipa">pe</span>
+          <span class="syl-ex">peso (重量)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('queso', this)">
+          <span class="syl-main">Q q</span>
+          <span class="syl-ipa">cu</span>
+          <span class="syl-ex">queso (奶酪)</span>
+        </button>
+
+        <button type="button" class="sound-card" onclick="speakWord('erre, rosa', this)">
+          <span class="syl-main">R r</span>
+          <span class="syl-ipa">erre</span>
+          <span class="syl-ex">rosa (玫瑰)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('ese, sol', this)">
+          <span class="syl-main">S s</span>
+          <span class="syl-ipa">ese</span>
+          <span class="syl-ex">sol (太阳)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('te, taza', this)">
+          <span class="syl-main">T t</span>
+          <span class="syl-ipa">te</span>
+          <span class="syl-ex">taza (杯子)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('u, uva', this)">
+          <span class="syl-main">U u</span>
+          <span class="syl-ipa">u [元音]</span>
+          <span class="syl-ex">uva (葡萄)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('uve, vino', this)">
+          <span class="syl-main">V v</span>
+          <span class="syl-ipa">uve</span>
+          <span class="syl-ex">vino (红酒)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('uve doble, web', this)">
+          <span class="syl-main">W w</span>
+          <span class="syl-ipa">uve doble</span>
+          <span class="syl-ex">web (网页)</span>
+        </button>
+
+        <button type="button" class="sound-card" onclick="speakWord('equis, taxi', this)">
+          <span class="syl-main">X x</span>
+          <span class="syl-ipa">equis</span>
+          <span class="syl-ex">taxi (出租车)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('ye, yo', this)">
+          <span class="syl-main">Y y</span>
+          <span class="syl-ipa">ye / i griega</span>
+          <span class="syl-ex">yo (我)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('zeta, zapato', this)">
+          <span class="syl-main">Z z</span>
+          <span class="syl-ipa">zeta</span>
+          <span class="syl-ex">zapato (鞋子)</span>
+        </button>
+      </div>
+
+      <div class="syllable-group-label">两个必学的常见双字母组合（Dígrafos：现在不再单独算字母，但拼读高频出现）</div>
+      <div class="syllable-grid">
+        <button type="button" class="sound-card" onclick="speakWord('che, chico', this)">
+          <span class="syl-main">CH ch</span>
+          <span class="syl-ipa">che</span>
+          <span class="syl-ex">chico (男孩)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('llave', this)">
+          <span class="syl-main">LL ll</span>
+          <span class="syl-ipa">elle</span>
+          <span class="syl-ex">llave (钥匙)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================
+         第二部分：听字母名称，选对应字母（6 题）
+         ===================================== -->
+    <section class="phonetic-section">
+      <h2 class="phonetic-section-title">二、听字母名称，选出正确的字母（¿Qué letra es?）</h2>
+
+      <!-- 题 1 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">1</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('hache', this)">🔊 播放字母名</button>
+          <div class="choice-group" data-qid="1">
+            <button type="button" class="choice-pill" onclick="selectChoice(1, 'H', this)">H h</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(1, 'J', this)">J j</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(1, 'G', this)">G g</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(1)">Check</button>
+        </div>
+        <div class="feedback" id="fb1"></div>
+      </div>
+
+      <!-- 题 2 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">2</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('jota', this)">🔊 播放字母名</button>
+          <div class="choice-group" data-qid="2">
+            <button type="button" class="choice-pill" onclick="selectChoice(2, 'G', this)">G g</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(2, 'J', this)">J j</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(2, 'Y', this)">Y y</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(2)">Check</button>
+        </div>
+        <div class="feedback" id="fb2"></div>
+      </div>
+
+      <!-- 题 3 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">3</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('eñe', this)">🔊 播放字母名</button>
+          <div class="choice-group" data-qid="3">
+            <button type="button" class="choice-pill" onclick="selectChoice(3, 'N', this)">N n</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(3, 'Ñ', this)">Ñ ñ</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(3, 'M', this)">M m</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(3)">Check</button>
+        </div>
+        <div class="feedback" id="fb3"></div>
+      </div>
+
+      <!-- 题 4 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">4</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('uve', this)">🔊 播放字母名</button>
+          <div class="choice-group" data-qid="4">
+            <button type="button" class="choice-pill" onclick="selectChoice(4, 'B', this)">B b</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(4, 'V', this)">V v</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(4, 'U', this)">U u</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(4)">Check</button>
+        </div>
+        <div class="feedback" id="fb4"></div>
+      </div>
+
+      <!-- 题 5 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">5</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('equis', this)">🔊 播放字母名</button>
+          <div class="choice-group" data-qid="5">
+            <button type="button" class="choice-pill" onclick="selectChoice(5, 'S', this)">S s</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(5, 'Z', this)">Z z</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(5, 'X', this)">X x</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(5)">Check</button>
+        </div>
+        <div class="feedback" id="fb5"></div>
+      </div>
+
+      <!-- 题 6 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">6</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('ka', this)">🔊 播放字母名</button>
+          <div class="choice-group" data-qid="6">
+            <button type="button" class="choice-pill" onclick="selectChoice(6, 'C', this)">C c</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(6, 'K', this)">K k</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(6, 'Q', this)">Q q</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(6)">Check</button>
+        </div>
+        <div class="feedback" id="fb6"></div>
+      </div>
+    </section>
+
+    <div class="tip">填写姓名并截图整个页面发给老师。</div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <p>Copyright &copy; 2026 <strong>GUO WENJUAN</strong> · 西语A1课程</p>
+  </footer>
+
+  <script>
+    // ====== 1. 主题切换逻辑 ======
+    function applyTheme(theme) {
+      const labelEl = document.getElementById("theme-label");
+      if (theme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        labelEl.textContent = "Oscuro";
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        labelEl.textContent = "Claro";
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const nextTheme = isDark ? "light" : "dark";
+      applyTheme(nextTheme);
+      try {
+        localStorage.setItem("aula-plus-theme", nextTheme);
+      } catch (e) {}
+    }
+
+    if (document.documentElement.getAttribute("data-theme") === "dark") {
+      document.getElementById("theme-label").textContent = "Oscuro";
+    }
+
+    // ====== 2. 西语语音合成引擎 (Web Speech API) ======
+    let currentRate = 1.0;
+    let cachedVoices = [];
+
+    function loadVoices() {
+      if ("speechSynthesis" in window) {
+        cachedVoices = window.speechSynthesis.getVoices();
+      }
+    }
+    loadVoices();
+    if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function setRate(rate, btn) {
+      currentRate = rate;
+      document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function speakWord(text, btnEl) {
+      if (!("speechSynthesis" in window)) {
+        alert("当前浏览器不支持在线语音朗读，请更换新版 Edge 或 Chrome 浏览器。");
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "es-ES";
+      utter.rate = currentRate;
+
+      const voices = cachedVoices.length ? cachedVoices : window.speechSynthesis.getVoices();
+      const esVoice = voices.find(v => v.lang === "es-ES") || voices.find(v => v.lang.startsWith("es"));
+      if (esVoice) utter.voice = esVoice;
+
+      document.querySelectorAll(".is-speaking").forEach(el => el.classList.remove("is-speaking"));
+      if (btnEl) {
+        btnEl.classList.add("is-speaking");
+        utter.onend = () => btnEl.classList.remove("is-speaking");
+        utter.onerror = () => btnEl.classList.remove("is-speaking");
+      }
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    // ====== 3. 字母听音辨认批改逻辑 ======
+    const choiceData = {
+      1: { ans: "H", exp: "hache 是字母 H h 的名称（注意：H 在单词中永远不发音，比如 hola）。" },
+      2: { ans: "J", exp: "jota 是字母 J j 的名称；G g 叫作 ge。" },
+      3: { ans: "Ñ", exp: "eñe 是西班牙语独有字母 Ñ ñ 的名称；普通 N n 叫作 ene。" },
+      4: { ans: "V", exp: "uve 是字母 V v 的名称（西班牙语里 B 叫 be，V 叫 uve，但在单词中两者发音相同）。" },
+      5: { ans: "X", exp: "equis 是字母 X x 的名称（不要和英语的 ex 混淆哦）。" },
+      6: { ans: "K", exp: "ka 是字母 K k 的名称；C 叫 ce，Q 叫 cu。" }
+    };
+
+    const userSelections = {};
+    const firstAttempt = {};
+
+    function selectChoice(qid, val, btnEl) {
+      userSelections[qid] = val;
+      const group = btnEl.closest(".choice-group");
+      group.querySelectorAll(".choice-pill").forEach(b => b.classList.remove("is-selected"));
+      btnEl.classList.add("is-selected");
+    }
+
+    function checkChoice(qid) {
+      const fbEl = document.getElementById("fb" + qid);
+      const selected = userSelections[qid];
+      const data = choiceData[qid];
+
+      if (!selected) {
+        fbEl.textContent = "⚠️ 请先点击选择一个字母，再按 Check。";
+        fbEl.className = "feedback wrong";
+        return;
+      }
+
+      const isCorrect = (selected === data.ans);
+      if (firstAttempt[qid] === undefined) {
+        firstAttempt[qid] = isCorrect;
+        updateScoreBoard();
+      }
+
+      const group = document.querySelector(`.choice-group[data-qid="${qid}"]`);
+      group.querySelectorAll(".choice-pill").forEach(btn => {
+        btn.classList.remove("is-correct", "is-wrong");
+        if (btn.classList.contains("is-selected")) {
+          btn.classList.add(isCorrect ? "is-correct" : "is-wrong");
+        }
+      });
+
+      if (isCorrect) {
+        fbEl.textContent = `✅ ¡Correcto! 解析：${data.exp}`;
+        fbEl.className = "feedback correct";
+      } else {
+        fbEl.textContent = `❌ 错误，正确答案是：${data.ans}。解析：${data.exp}`;
+        fbEl.className = "feedback wrong";
+      }
+    }
+
+    function updateScoreBoard() {
+      const keys = Object.keys(firstAttempt);
+      const done = keys.length;
+      const correct = keys.filter(k => firstAttempt[k] === true).length;
+      document.getElementById("done-count").textContent = done;
+      document.getElementById("score-count").textContent = correct;
+    }
+  </script>
+
+</body>
+</html>

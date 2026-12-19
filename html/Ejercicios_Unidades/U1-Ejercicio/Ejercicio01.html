@@ -11,7 +11,7 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../../../css/style.css">
 </head>
 <body>
 
@@ -19,15 +19,16 @@
   <nav class="navbar">
     <div class="nav-inner">
       <a href="index.html" class="nav-brand">
-        <img src="../img/001_logo.png" alt="AULA PLUS Logo" class="nav-logo">
-        <span>AULA PLUS</span>
+        <img src="../../../img/001_logo.png" alt="AULA PLUS Logo" class="nav-logo">
+        <span>Aprendiendo con Wenjuan</span>
       </a>
       <div class="nav-right">
         <div class="nav-links">
-          <a href="index.html">主页菜单</a>
-          <a href="ser.html" class="active">ser 练习</a>
-          <a href="#" class="nav-reserved" onclick="comingSoon(event, '动词 estar 用法练习')">estar 练习</a>
-          <a href="#" class="nav-reserved" onclick="comingSoon(event, '名词阴阳性与单复数')">名词性数</a>
+          <a href="index.html" class="active">目录</a>
+          <a href="#">语音</a>
+          <a href="#">单词</a>
+          <a href="#">语法</a>
+          <a href="#">口语</a>
         </div>
         <!-- 太阳 / 月亮主题切换开关 -->
         <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="切换明暗模式">
@@ -37,7 +38,7 @@
               <span class="icon-moon">🌙</span>
             </span>
           </span>
-          <span class="toggle-label" id="theme-label">莫兰迪</span>
+          <span class="toggle-label" id="theme-label">明</span>
         </button>
       </div>
     </div>
@@ -47,8 +48,8 @@
   <main class="container">
     <div class="header-wrap">
       <div class="header-actions">
-        <span class="header-badge">Unidad 01 · Spanish A1</span>
-        <a href="index.html" class="back-home-btn">← 返回主菜单</a>
+        <span class="header-badge">Unidad 01 · Ejercicio 01</span>
+        <a href="index.html" class="back-home-btn">← 返回</a>
       </div>
       <h1>动词 ser（是）变形练习</h1>
     </div>
@@ -60,7 +61,7 @@
         <input type="text" id="student-name" placeholder="请输入你的名字">
       </div>
       <div class="score-badge">
-        已完成：<span id="done-count">0</span> / 6 题 ｜ 首次答对：<span id="score-count">0</span> / 6 题
+        已完成：<span id="done-count">0</span> / 6 题 ｜ 答对：<span id="score-count">0</span> / 6 题
       </div>
     </div>
 
@@ -68,7 +69,7 @@
     <section class="grammar-box" id="grammar-box">
       <div class="grammar-header">
         <button type="button" class="grammar-toggle-btn" id="grammar-toggle-btn" onclick="toggleGrammar()">
-          <span id="grammar-btn-text">💡 需要提示？点击打开「ser 语法小抄」</span>
+          <span id="grammar-btn-text">💡 需要提示？点击打开</span>
           <span class="grammar-chevron" id="grammar-chevron">▼</span>
         </button>
       </div>
@@ -162,12 +163,12 @@
       </div>
     </section>
 
-    <div class="tip">做完所有题目后，请确认顶部已填写姓名，截图整个页面发给老师即可。</div>
+    <div class="tip">填写姓名并截图整个页面发给老师。</div>
   </main>
 
   <!-- 页脚 -->
   <footer class="site-footer">
-    <p>Copyright &copy; 2026 <strong>郭文娟</strong> · AULA PLUS 西班牙语互动课堂</p>
+    <p>Copyright &copy; 2026 <strong>GUO WENJUAN</strong> · 西语A1课程</p>
   </footer>
 
   <script>
@@ -176,10 +177,10 @@
       const labelEl = document.getElementById("theme-label");
       if (theme === "dark") {
         document.documentElement.setAttribute("data-theme", "dark");
-        labelEl.textContent = "电影感";
+        labelEl.textContent = "暗";
       } else {
         document.documentElement.removeAttribute("data-theme");
-        labelEl.textContent = "莫兰迪";
+        labelEl.textContent = "明";
       }
     }
 
@@ -193,7 +194,7 @@
     }
 
     if (document.documentElement.getAttribute("data-theme") === "dark") {
-      document.getElementById("theme-label").textContent = "电影感";
+      document.getElementById("theme-label").textContent = "暗";
     }
 
     // ====== 语法小抄折叠开关 ======
@@ -202,7 +203,7 @@
       const btnText = document.getElementById("grammar-btn-text");
       const isOpen = box.classList.toggle("is-open");
       if (isOpen) {
-        btnText.textContent = "📖 正在查看「ser 语法小抄」（点击收起）";
+        btnText.textContent = "📖（点击收起）";
       } else {
         btnText.textContent = "💡 需要提示？点击打开「ser 语法小抄」";
       }
