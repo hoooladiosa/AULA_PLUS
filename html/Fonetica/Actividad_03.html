@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actividad 03 · 二重元音与三重元音</title>
+  <script>
+    try {
+      if (localStorage.getItem("aula-plus-theme") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (e) {}
+  </script>
+  <!-- 位于 html/Fonetica/ 下用 ../../；若放入三级子目录请改为 ../../../ -->
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+  <!-- 最顶端固定导航栏 -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="../../index.html" class="nav-brand">
+        <img src="../../img/001_logo.png" alt="AULA PLUS Logo" class="nav-logo">
+        <span>Aprendiendo con Wenjuan</span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="../../index.html">🧭练习</a>
+          <a href="index.html" class="active">🔊语音</a>
+          <a href="#">🃏单词</a>
+          <a href="#">📖语法</a>
+          <a href="#">💬口语</a>
+        </div>
+        <!-- 太阳 / 月亮主题切换开关 -->
+        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="切换明暗模式">
+          <span class="toggle-track">
+            <span class="toggle-thumb">
+              <span class="icon-sun">☀️</span>
+              <span class="icon-moon">🌙</span>
+            </span>
+          </span>
+          <span class="toggle-label" id="theme-label">Claro</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主内容区 -->
+  <main class="container">
+    <div class="header-wrap">
+      <div class="header-actions">
+        <span class="header-badge">Fonética · Actividad 03</span>
+        <a href="index.html" class="back-home-btn">← 返回</a>
+      </div>
+      <h1>Diptongos y triptongos · 二重元音与三重元音</h1>
+    </div>
+
+    <!-- 学生姓名与得分统计 -->
+    <div class="student-bar">
+      <div class="name-box">
+        <label for="student-name"><strong>学生姓名：</strong></label>
+        <input type="text" id="student-name" placeholder="请输入你的名字">
+      </div>
+      <div class="score-badge">
+        已完成：<span id="done-count">0</span> / 10 题 ｜ 答对：<span id="score-count">0</span> / 10 题
+      </div>
+    </div>
+
+    <!-- 语音工具栏：语速切换 -->
+    <div class="phonetic-toolbar">
+      <span class="toolbar-hint">🎧（推荐电脑端 Edge / Chrome 浏览器）</span>
+      <div class="speed-control">
+        <span>语速：</span>
+        <button type="button" class="speed-btn" id="rate-slow" onclick="setRate(0.7, this)">🐢 0.7x 慢速</button>
+        <button type="button" class="speed-btn active" id="rate-normal" onclick="setRate(1.0, this)">🐇 1.0x 常速</button>
+      </div>
+    </div>
+
+    <!-- =====================================
+         展示区：点击听音跟读
+         ===================================== -->
+    <section class="phonetic-section">
+      <h2 class="phonetic-section-title">一、常见二重元音与三重元音（🎧 点击听音跟读）</h2>
+
+      <div class="syllable-group-label">1. 二重元音：强元音 + 弱元音（a/e/o + i/u/y）</div>
+      <div class="syllable-grid">
+        <button type="button" class="sound-card" onclick="speakWord('baile', this)">
+          <span class="syl-main">ai</span>
+          <span class="syl-ipa">bai-le</span>
+          <span class="syl-ex">baile (舞蹈)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('seis', this)">
+          <span class="syl-main">ei</span>
+          <span class="syl-ipa">seis</span>
+          <span class="syl-ex">seis (六)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('hoy', this)">
+          <span class="syl-main">oi / oy</span>
+          <span class="syl-ipa">hoy</span>
+          <span class="syl-ex">hoy (今天)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('aula', this)">
+          <span class="syl-main">au</span>
+          <span class="syl-ipa">au-la</span>
+          <span class="syl-ex">aula (教室)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('euro', this)">
+          <span class="syl-main">eu</span>
+          <span class="syl-ipa">eu-ro</span>
+          <span class="syl-ex">euro (欧元)</span>
+        </button>
+      </div>
+
+      <div class="syllable-group-label">2. 二重元音：弱元音 + 强元音（i/u + a/e/o）</div>
+      <div class="syllable-grid">
+        <button type="button" class="sound-card" onclick="speakWord('gracias', this)">
+          <span class="syl-main">ia</span>
+          <span class="syl-ipa">gra-cias</span>
+          <span class="syl-ex">gracias (谢谢)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('bien', this)">
+          <span class="syl-main">ie</span>
+          <span class="syl-ipa">bien</span>
+          <span class="syl-ex">bien (好)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('adiós', this)">
+          <span class="syl-main">io</span>
+          <span class="syl-ipa">a-diós</span>
+          <span class="syl-ex">adiós (再见)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('agua', this)">
+          <span class="syl-main">ua</span>
+          <span class="syl-ipa">a-gua</span>
+          <span class="syl-ex">agua (水)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('bueno', this)">
+          <span class="syl-main">ue</span>
+          <span class="syl-ipa">bue-no</span>
+          <span class="syl-ex">bueno (好)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('continuo', this)">
+          <span class="syl-main">uo</span>
+          <span class="syl-ipa">con-ti-nuo</span>
+          <span class="syl-ex">continuo (连续的)</span>
+        </button>
+      </div>
+
+      <div class="syllable-group-label">3. 二重元音：弱 + 弱（i/u + i/u）</div>
+      <div class="syllable-grid">
+        <button type="button" class="sound-card" onclick="speakWord('ciudad', this)">
+          <span class="syl-main">iu</span>
+          <span class="syl-ipa">ciu-dad</span>
+          <span class="syl-ex">ciudad (城市)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('muy', this)">
+          <span class="syl-main">ui / uy</span>
+          <span class="syl-ipa">muy</span>
+          <span class="syl-ex">muy (非常)</span>
+        </button>
+      </div>
+
+      <div class="syllable-group-label">4. 三重元音 Triptongos：弱 + 强 + 弱（i/u + a/e/o + i/u）</div>
+      <div class="syllable-grid">
+        <button type="button" class="sound-card" onclick="speakWord('estudiáis', this)">
+          <span class="syl-main">iai</span>
+          <span class="syl-ipa">es-tu-diáis</span>
+          <span class="syl-ex">estudiáis (你们学)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('cambiéis', this)">
+          <span class="syl-main">iei</span>
+          <span class="syl-ipa">cam-biéis</span>
+          <span class="syl-ex">cambiéis (你们换)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('Uruguay', this)">
+          <span class="syl-main">uay</span>
+          <span class="syl-ipa">U-ru-guay</span>
+          <span class="syl-ex">Uruguay (乌拉圭)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('buey', this)">
+          <span class="syl-main">uey</span>
+          <span class="syl-ipa">buey</span>
+          <span class="syl-ex">buey (公牛)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('miau', this)">
+          <span class="syl-main">iau</span>
+          <span class="syl-ipa">miau</span>
+          <span class="syl-ex">miau (猫叫喵)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================
+         练习一：二重元音 (连读) vs 元音分立 (拆开)
+         ===================================== -->
+    <section class="phonetic-section">
+      <h2 class="phonetic-section-title">二、连读还是拆开？（判断画横线部分是“二重元音”还是“拆成两音节”）</h2>
+
+      <!-- 题 1 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">1</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('aula', this)">🔊 听读音</button>
+          <span><strong><u>au</u>la</strong>（教室）</span>
+          <div class="choice-group" data-qid="1">
+            <button type="button" class="choice-pill" onclick="selectChoice(1, 'diptongo', this)">二重元音 (连成1音节)</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(1, 'hiato', this)">拆开读 (2个音节)</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(1)">Check</button>
+        </div>
+        <div class="feedback" id="fb1"></div>
+      </div>
+
+      <!-- 题 2 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">2</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('aseo', this)">🔊 听读音</button>
+          <span><strong>as<u>eo</u></strong>（厕所）</span>
+          <div class="choice-group" data-qid="2">
+            <button type="button" class="choice-pill" onclick="selectChoice(2, 'diptongo', this)">二重元音 (连成1音节)</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(2, 'hiato', this)">拆开读 (2个音节)</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(2)">Check</button>
+        </div>
+        <div class="feedback" id="fb2"></div>
+      </div>
+
+      <!-- 题 3 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">3</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('teatro', this)">🔊 听读音</button>
+          <span><strong>t<u>ea</u>tro</strong>（剧院）</span>
+          <div class="choice-group" data-qid="3">
+            <button type="button" class="choice-pill" onclick="selectChoice(3, 'diptongo', this)">二重元音 (连成1音节)</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(3, 'hiato', this)">拆开读 (2个音节)</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(3)">Check</button>
+        </div>
+        <div class="feedback" id="fb3"></div>
+      </div>
+
+      <!-- 题 4 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">4</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('agua', this)">🔊 听读音</button>
+          <span><strong>ag<u>ua</u></strong>（水）</span>
+          <div class="choice-group" data-qid="4">
+            <button type="button" class="choice-pill" onclick="selectChoice(4, 'diptongo', this)">二重元音 (连成1音节)</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(4, 'hiato', this)">拆开读 (2个音节)</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(4)">Check</button>
+        </div>
+        <div class="feedback" id="fb4"></div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         练习二：火眼金睛找“三重元音”
+         ===================================== -->
+    <section class="phonetic-section">
+      <h2 class="phonetic-section-title">三、三重元音：哪一个单词包含“弱+强+弱”？</h2>
+
+      <!-- 题 5 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">5</span>
+          <span>点击可听：</span>
+          <div class="choice-group" data-qid="5">
+            <button type="button" class="choice-pill" onclick="selectChoice(5, 'estudiáis', this); speakWord('estudiáis', null)">estudiáis</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(5, 'estudiar', this); speakWord('estudiar', null)">estudiar</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(5, 'María', this); speakWord('María', null)">María</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(5)">Check</button>
+        </div>
+        <div class="feedback" id="fb5"></div>
+      </div>
+
+      <!-- 题 6 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">6</span>
+          <span>点击可听：</span>
+          <div class="choice-group" data-qid="6">
+            <button type="button" class="choice-pill" onclick="selectChoice(6, 'español', this); speakWord('español', null)">español</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(6, 'Paraguay', this); speakWord('Paraguay', null)">Paraguay</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(6, 'paella', this); speakWord('paella', null)">paella</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(6)">Check</button>
+        </div>
+        <div class="feedback" id="fb6"></div>
+      </div>
+
+      <!-- 题 7 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">7</span>
+          <span>点击可听：</span>
+          <div class="choice-group" data-qid="7">
+            <button type="button" class="choice-pill" onclick="selectChoice(7, 'bueno', this); speakWord('bueno', null)">bueno</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(7, 'león', this); speakWord('león', null)">león</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(7, 'buey', this); speakWord('buey', null)">buey</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(7)">Check</button>
+        </div>
+        <div class="feedback" id="fb7"></div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         练习三：听音辨词（单元音 vs 二重元音）
+         ===================================== -->
+    <section class="phonetic-section">
+      <h2 class="phonetic-section-title">四、听音辨词：听出是否多了一个滑音（单元音 vs 二重元音）</h2>
+
+      <!-- 题 8 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">8</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('causa', this)">🔊 播放读音</button>
+          <div class="choice-group" data-qid="8">
+            <button type="button" class="choice-pill" onclick="selectChoice(8, 'casa', this)">casa (房子)</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(8, 'causa', this)">causa (原因)</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(8)">Check</button>
+        </div>
+        <div class="feedback" id="fb8"></div>
+      </div>
+
+      <!-- 题 9 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">9</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('bien', this)">🔊 播放读音</button>
+          <div class="choice-group" data-qid="9">
+            <button type="button" class="choice-pill" onclick="selectChoice(9, 'ven', this)">ven (过来)</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(9, 'bien', this)">bien (好)</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(9)">Check</button>
+        </div>
+        <div class="feedback" id="fb9"></div>
+      </div>
+
+      <!-- 题 10 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">10</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('solo', this)">🔊 播放读音</button>
+          <div class="choice-group" data-qid="10">
+            <button type="button" class="choice-pill" onclick="selectChoice(10, 'solo', this)">solo (独自/只有)</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(10, 'suelo', this)">suelo (地面)</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(10)">Check</button>
+        </div>
+        <div class="feedback" id="fb10"></div>
+      </div>
+    </section>
+
+    <div class="tip">填写姓名并截图整个页面发给老师。</div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <p>Copyright &copy; 2026 <strong>GUO WENJUAN</strong> · 西语A1课程</p>
+  </footer>
+
+  <script>
+    // ====== 1. 主题切换逻辑 ======
+    function applyTheme(theme) {
+      const labelEl = document.getElementById("theme-label");
+      if (theme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        labelEl.textContent = "Oscuro";
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        labelEl.textContent = "Claro";
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const nextTheme = isDark ? "light" : "dark";
+      applyTheme(nextTheme);
+      try {
+        localStorage.setItem("aula-plus-theme", nextTheme);
+      } catch (e) {}
+    }
+
+    if (document.documentElement.getAttribute("data-theme") === "dark") {
+      document.getElementById("theme-label").textContent = "Oscuro";
+    }
+
+    // ====== 语法规则小抄折叠 ======
+    function toggleGrammar() {
+      const box = document.getElementById("grammar-box");
+      const btnText = document.getElementById("grammar-btn-text");
+      const isOpen = box.classList.toggle("is-open");
+      btnText.textContent = isOpen
+        ? "📖 正在查看「强/弱元音与组合口诀」（点击收起）"
+        : "💡 需要复习规则？点击打开「强/弱元音与组合口诀」";
+    }
+
+    // ====== 2. 西语语音合成引擎 (Web Speech API) ======
+    let currentRate = 1.0;
+    let cachedVoices = [];
+
+    function loadVoices() {
+      if ("speechSynthesis" in window) {
+        cachedVoices = window.speechSynthesis.getVoices();
+      }
+    }
+    loadVoices();
+    if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function setRate(rate, btn) {
+      currentRate = rate;
+      document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function speakWord(text, btnEl) {
+      if (!("speechSynthesis" in window)) {
+        alert("当前浏览器不支持在线语音朗读，请更换新版 Edge 或 Chrome 浏览器。");
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "es-ES";
+      utter.rate = currentRate;
+
+      const voices = cachedVoices.length ? cachedVoices : window.speechSynthesis.getVoices();
+      const esVoice = voices.find(v => v.lang === "es-ES") || voices.find(v => v.lang.startsWith("es"));
+      if (esVoice) utter.voice = esVoice;
+
+      document.querySelectorAll(".is-speaking").forEach(el => el.classList.remove("is-speaking"));
+      if (btnEl) {
+        btnEl.classList.add("is-speaking");
+        utter.onend = () => btnEl.classList.remove("is-speaking");
+        utter.onerror = () => btnEl.classList.remove("is-speaking");
+      }
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    // ====== 3. 10 道题批改数据与逻辑 ======
+    const choiceData = {
+      1:  { ans: "diptongo",  exp: "au 是“强元音 a + 弱元音 u”，连读成 1 个音节（au-la），属于二重元音。" },
+      2:  { ans: "hiato",     exp: "e和o都是强元音，必须拆成 2 个音节（a-se-o）。" },
+      3:  { ans: "hiato",     exp: "ea 是“强元音 e + 强元音 a”，两个强元音不能挤在同一音节里，必须拆开读（te-a-tro）。" },
+      4:  { ans: "diptongo",  exp: "ua 是“弱元音 u + 强元音 a”，u 没有带重音符号，快速滑向 a 连成 1 个音节（a-gua）。" },
+      5:  { ans: "estudiáis", exp: "estudiáis 末尾的 iái 满足“弱 i + 强 á + 弱 i”三明治结构，是典型的三重元音（es-tu-diáis）。" },
+      6:  { ans: "Paraguay",  exp: "Paraguay 末尾的 uay（词尾 y 发弱元音 i 的音）满足“弱 u + 强 a + 弱 y”，属于三重元音。" },
+      7:  { ans: "buey",      exp: "buey 的 uey 满足“弱 u + 强 e + 弱 y”，整个词一气呵成读作 1 个音节，是三重元音。" },
+      8:  { ans: "causa",     exp: "这是 causa（原因），里面包含二重元音 au，比 casa（房子）多了一个向 u 滑动的圆唇尾音。" },
+      9:  { ans: "bien",      exp: "这是 bien（好）。注意西语 v 和 b 发音相同，区别在于 bien 有“弱 i + 强 e”的二重元音滑音，而 ven 是单元音 e。" },
+      10: { ans: "solo",      exp: "这是 solo（独自/只有），第一个音节是干脆的单元音 o；而 suelo 有二重元音 ue。" }
+    };
+
+    const userSelections = {};
+    const firstAttempt = {};
+
+    function selectChoice(qid, val, btnEl) {
+      userSelections[qid] = val;
+      const group = btnEl.closest(".choice-group");
+      group.querySelectorAll(".choice-pill").forEach(b => b.classList.remove("is-selected"));
+      btnEl.classList.add("is-selected");
+    }
+
+    function checkChoice(qid) {
+      const fbEl = document.getElementById("fb" + qid);
+      const selected = userSelections[qid];
+      const data = choiceData[qid];
+
+      if (!selected) {
+        fbEl.textContent = "⚠️ 请先点击选择一个选项，再按 Check。";
+        fbEl.className = "feedback wrong";
+        return;
+      }
+
+      const isCorrect = (selected === data.ans);
+      if (firstAttempt[qid] === undefined) {
+        firstAttempt[qid] = isCorrect;
+        updateScoreBoard();
+      }
+
+      const group = document.querySelector(`.choice-group[data-qid="${qid}"]`);
+      group.querySelectorAll(".choice-pill").forEach(btn => {
+        btn.classList.remove("is-correct", "is-wrong");
+        if (btn.classList.contains("is-selected")) {
+          btn.classList.add(isCorrect ? "is-correct" : "is-wrong");
+        }
+      });
+
+      if (isCorrect) {
+        fbEl.textContent = `✅ ¡Correcto! 解析：${data.exp}`;
+        fbEl.className = "feedback correct";
+      } else {
+        fbEl.textContent = `❌ 错误！解析：${data.exp}`;
+        fbEl.className = "feedback wrong";
+      }
+    }
+
+    function updateScoreBoard() {
+      const keys = Object.keys(firstAttempt);
+      const done = keys.length;
+      const correct = keys.filter(k => firstAttempt[k] === true).length;
+      document.getElementById("done-count").textContent = done;
+      document.getElementById("score-count").textContent = correct;
+    }
+  </script>
+
+</body>
+</html>
