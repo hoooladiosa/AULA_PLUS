@@ -1123,7 +1123,6 @@ h1 {
 /* =========================================
    9. 响应式适配
    ========================================= */
-
 /* 1. 平板端适配 (iPad / 小屏幕笔记本) */
 @media (max-width: 960px) {
   .unit-grid {
@@ -1132,38 +1131,64 @@ h1 {
 }
 
 /* 2. 手机端适配 (宽度 <= 768px) */
-@media (max-width: 768px) {
-  /* 顶部导航容器：允许折行，高度自适应 */
-  header,
-  .header,
-  .navbar,
-  nav {
-    flex-wrap: wrap;
-    height: auto;
-    padding: 10px 16px;
-    gap: 8px;
+@media screen and (max-width: 768px) {
+  /* 防止双行导航栏遮挡正文 */
+  body {
+    padding-top: 105px !important;
   }
 
-  /* 菜单栏：通过 order: 3 自动沉到第二行独占一行 */
-  .nav-links,
-  nav ul {
-    order: 3;                  /* 排在头像和模式切换开关的下方 */
-    width: 100%;
-    display: flex;
-    justify-content: center;   /* 居中排列 */
-    gap: 16px;                 /* 菜单项文字间距 */
-    margin-top: 6px;
-    padding: 4px 0;
-    overflow-x: auto;          /* 极端窄屏下允许左右滑动，绝不被切断 */
-    white-space: nowrap;
+  /* 导航栏外层：高度自适应 */
+  .navbar {
+    height: auto !important;
   }
 
-  /* 菜单链接按钮样式优化 */
-  .nav-links a,
-  nav ul li a {
-    font-size: 14px;
-    padding: 4px 8px;
-    flex-shrink: 0;            /* 防止文字在手机上被压缩变形 */
+  /* 导航栏内层：高度解除 62px 限制，允许折行 */
+  .nav-inner {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    height: auto !important;          /* 👈 关键修复：允许高度自动撑开 */
+    padding: 8px 14px !important;
+  }
+
+  /* 第一行左侧：Logo 和标题 */
+  .nav-brand {
+    order: 1 !important;
+    font-size: 14px !important;
+  }
+  .nav-logo {
+    height: 28px !important;
+    width: auto !important;
+  }
+
+  /* 第一行右侧：明暗模式切换按钮 */
+  .nav-right {
+    display: contents !important;     /* 解除容器束缚 */
+  }
+  .theme-toggle {
+    order: 2 !important;
+  }
+
+  /* 第二行：5 个功能菜单整齐横排显示 */
+  .nav-links {
+    display: flex !important;         /* 强制显示 */
+    order: 3 !important;
+    width: 100% !important;
+    justify-content: space-between !important;
+    margin-top: 6px !important;
+    padding-top: 8px !important;
+    border-top: 1px solid var(--border-main) !important;
+    overflow-x: auto !important;      /* 窄屏防溢出滚动 */
+    white-space: nowrap !important;
+    gap: 4px !important;
+  }
+
+  .nav-links a {
+    font-size: 13px !important;
+    padding: 4px 6px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
   }
 
   /* 页面容器与网格：手机端单列排布 */
