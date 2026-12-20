@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actividad 02 · 变音拼读 · Aprendiendo con Wenjuan</title>
+  <script>
+    try {
+      if (localStorage.getItem("aula-plus-theme") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+  <!-- 最顶端固定导航栏 -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="../../index.html" class="nav-brand">
+        <img src="../../img/001_logo.png" alt="Logo" class="nav-logo">
+        <span>Aprendiendo con Wenjuan</span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="../../index.html">🧭练习</a>
+          <a href="index.html" class="active">🔊语音</a>
+          <a href="#">🃏单词</a>
+          <a href="#">📖语法</a>
+          <a href="#">💬口语</a>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="切换明暗模式">
+          <span class="toggle-track">
+            <span class="toggle-thumb">
+              <span class="icon-sun">☀️</span>
+              <span class="icon-moon">🌙</span>
+            </span>
+          </span>
+          <span class="toggle-label" id="theme-label">Claro</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主内容区 -->
+  <main class="container">
+    <div class="header-wrap">
+      <div class="header-actions">
+        <span class="header-badge">Fonética · Actividad 02</span>
+        <a href="index.html" class="back-home-btn">← 返回</a>
+      </div>
+      <h1>变音拼读</h1>
+    </div>
+
+    <!-- 学生姓名与得分统计 -->
+    <div class="student-bar">
+      <div class="name-box">
+        <label for="student-name"><strong>学生姓名：</strong></label>
+        <input type="text" id="student-name" placeholder="请输入你的名字">
+      </div>
+      <div class="score-badge">
+        已完成：<span id="done-count">0</span> / 6 题 ｜ 答对：<span id="score-count">0</span> / 6 题
+      </div>
+    </div>
+
+    <!-- 语音工具栏：语速切换 -->
+    <div class="phonetic-toolbar">
+      <span class="toolbar-hint">🎧 点击卡片听音跟读，下方完成拼读辨音练习（推荐 Edge / Chrome 浏览器）</span>
+      <div class="speed-control">
+        <span>语速：</span>
+        <button type="button" class="speed-btn" id="rate-slow" onclick="setRate(0.7, this)">🐢 0.7x 慢速</button>
+        <button type="button" class="speed-btn active" id="rate-normal" onclick="setRate(1.0, this)">🐇 1.0x 常速</button>
+      </div>
+    </div>
+
+    <!-- =====================================
+         第一部分：变音拼读知识点与朗读卡片
+         ===================================== -->
+    <section class="phonetic-section">
+      <h2 class="phonetic-section-title">一、特殊拼读（点击听音跟读）</h2>
+
+      <!-- 1. 咬舌清擦音 /θ/ -->
+      <div class="syllable-group-label">1. 咬舌清擦音 /θ/（e, i 前用 c；a, o, u 前用 z）</div>
+      <div class="syllable-grid">
+        <button type="button" class="sound-card" onclick="speakWord('zapato', this)">
+          <span class="syl-main">za</span>
+          <span class="syl-ipa">/θa/</span>
+          <span class="syl-ex">zapato (鞋子)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('cero', this)">
+          <span class="syl-main">ce</span>
+          <span class="syl-ipa">/θe/</span>
+          <span class="syl-ex">cero (零)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('cine', this)">
+          <span class="syl-main">ci</span>
+          <span class="syl-ipa">/θi/</span>
+          <span class="syl-ex">cine (电影院)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('zorro', this)">
+          <span class="syl-main">zo</span>
+          <span class="syl-ipa">/θo/</span>
+          <span class="syl-ex">zorro (狐狸)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('zumo', this)">
+          <span class="syl-main">zu</span>
+          <span class="syl-ipa">/θu/</span>
+          <span class="syl-ex">zumo (果汁)</span>
+        </button>
+      </div>
+
+      <!-- 2. 发 /k/ 音 -->
+      <div class="syllable-group-label">2. 发 /k/ 音（注意 e, i 前要用 qu，u 不发音）</div>
+      <div class="syllable-grid">
+        <button type="button" class="sound-card" onclick="speakWord('casa', this)">
+          <span class="syl-main">ca</span>
+          <span class="syl-ipa">/ka/</span>
+          <span class="syl-ex">casa (房子)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('queso', this)">
+          <span class="syl-main">que</span>
+          <span class="syl-ipa">/ke/</span>
+          <span class="syl-ex">queso (奶酪)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('quince', this)">
+          <span class="syl-main">qui</span>
+          <span class="syl-ipa">/ki/</span>
+          <span class="syl-ex">quince (十五)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('comer', this)">
+          <span class="syl-main">co</span>
+          <span class="syl-ipa">/ko/</span>
+          <span class="syl-ex">comer (吃)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('cuatro', this)">
+          <span class="syl-main">cu</span>
+          <span class="syl-ipa">/ku/</span>
+          <span class="syl-ex">cuatro (四)</span>
+        </button>
+      </div>
+
+      <div class="syllable-grid">
+        <button type="button" class="sound-card" onclick="speakWord('karate', this)">
+          <span class="syl-main">ka</span>
+          <span class="syl-ipa">/ka/</span>
+          <span class="syl-ex">karate (空手道)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('kétchup', this)">
+          <span class="syl-main">ke</span>
+          <span class="syl-ipa">/ke/</span>
+          <span class="syl-ex">kétchup (番茄酱)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('kilo', this)">
+          <span class="syl-main">ki</span>
+          <span class="syl-ipa">/ki/</span>
+          <span class="syl-ex">kilo (公斤)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('koala', this)">
+          <span class="syl-main">ko</span>
+          <span class="syl-ipa">/ko/</span>
+          <span class="syl-ex">koala (考拉)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('kuwaití', this)">
+          <span class="syl-main">ku</span>
+          <span class="syl-ipa">/ku/</span>
+          <span class="syl-ex">kuwaití (科威特的)</span>
+        </button>
+      </div>
+
+      <!-- 3. 发 /g/ 音 -->
+      <div class="syllable-group-label">3. 发 /g/ 音（e, i 前要用 gu；加两点 ü 才要读出 u）</div>
+      <div class="syllable-grid">
+        <button type="button" class="sound-card" onclick="speakWord('gato', this)">
+          <span class="syl-main">ga</span>
+          <span class="syl-ipa">/ga/</span>
+          <span class="syl-ex">gato (猫)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('guerra', this)">
+          <span class="syl-main">gue</span>
+          <span class="syl-ipa">/ge/</span>
+          <span class="syl-ex">guerra (战争)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('guitarra', this)">
+          <span class="syl-main">gui</span>
+          <span class="syl-ipa">/gi/</span>
+          <span class="syl-ex">guitarra (吉他)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('mango', this)">
+          <span class="syl-main">go</span>
+          <span class="syl-ipa">/go/</span>
+          <span class="syl-ex">mango (芒果)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('gustar', this)">
+          <span class="syl-main">gu</span>
+          <span class="syl-ipa">/gu/</span>
+          <span class="syl-ex">gustar (喜欢)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('bilingüe', this)">
+          <span class="syl-main">güe</span>
+          <span class="syl-ipa">/gwe/</span>
+          <span class="syl-ex">bilingüe (双语的)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('pingüino', this)">
+          <span class="syl-main">güi</span>
+          <span class="syl-ipa">/gwi/</span>
+          <span class="syl-ex">pingüino (企鹅)</span>
+        </button>
+      </div>
+
+      <!-- 4. 小舌擦音 /x/ -->
+      <div class="syllable-group-label">4. 小舌擦音 /x/（像“喝”的气音；g+e/i 与 j 同音）</div>
+      <div class="syllable-grid">
+        <button type="button" class="sound-card" onclick="speakWord('jamón', this)">
+          <span class="syl-main">ja</span>
+          <span class="syl-ipa">/xa/</span>
+          <span class="syl-ex">jamón (火腿)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('gente, jefa', this)">
+          <span class="syl-main">ge / je</span>
+          <span class="syl-ipa">/xe/</span>
+          <span class="syl-ex">gente (人们)<br>jefa (女老板)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('gimnasio, jirafa', this)">
+          <span class="syl-main">gi / ji</span>
+          <span class="syl-ipa">/xi/</span>
+          <span class="syl-ex">gimnasio (健身房)<br>jirafa (长颈鹿)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('joven', this)">
+          <span class="syl-main">jo</span>
+          <span class="syl-ipa">/xo/</span>
+          <span class="syl-ex">joven (年轻的)</span>
+        </button>
+        <button type="button" class="sound-card" onclick="speakWord('jugar', this)">
+          <span class="syl-main">ju</span>
+          <span class="syl-ipa">/xu/</span>
+          <span class="syl-ex">jugar (玩)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================
+         第二部分：听音辨认拼写规则选择题（6 题）
+         ===================================== -->
+    <section class="phonetic-section">
+      <h2 class="phonetic-section-title">二、听音选词：根据拼读规则，选出正确的单词拼写</h2>
+
+      <!-- 题 1 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">1</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('queso', this)">🔊 播放发音</button>
+          <div class="choice-group" data-qid="1">
+            <button type="button" class="choice-pill" onclick="selectChoice(1, 'ceso', this)">ceso</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(1, 'queso', this)">queso</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(1, 'keso', this)">keso</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(1)">Check</button>
+        </div>
+        <div class="feedback" id="fb1"></div>
+      </div>
+
+      <!-- 题 2 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">2</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('guerra', this)">🔊 播放发音</button>
+          <div class="choice-group" data-qid="2">
+            <button type="button" class="choice-pill" onclick="selectChoice(2, 'gerra', this)">gerra</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(2, 'guerra', this)">guerra</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(2, 'jerra', this)">jerra</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(2)">Check</button>
+        </div>
+        <div class="feedback" id="fb2"></div>
+      </div>
+
+      <!-- 题 3 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">3</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('cine', this)">🔊 播放发音</button>
+          <div class="choice-group" data-qid="3">
+            <button type="button" class="choice-pill" onclick="selectChoice(3, 'cine', this)">cine</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(3, 'zine', this)">zine</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(3, 'quine', this)">quine</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(3)">Check</button>
+        </div>
+        <div class="feedback" id="fb3"></div>
+      </div>
+
+      <!-- 题 4 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">4</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('pingüino', this)">🔊 播放发音</button>
+          <div class="choice-group" data-qid="4">
+            <button type="button" class="choice-pill" onclick="selectChoice(4, 'pinguino', this)">pinguino</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(4, 'pingüino', this)">pingüino</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(4, 'pinquino', this)">pinquino</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(4)">Check</button>
+        </div>
+        <div class="feedback" id="fb4"></div>
+      </div>
+
+      <!-- 题 5 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">5</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('gente', this)">🔊 播放发音</button>
+          <div class="choice-group" data-qid="5">
+            <button type="button" class="choice-pill" onclick="selectChoice(5, 'guente', this)">guente</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(5, 'gente', this)">gente</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(5, 'quente', this)">quente</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(5)">Check</button>
+        </div>
+        <div class="feedback" id="fb5"></div>
+      </div>
+
+      <!-- 题 6 -->
+      <div class="question-item">
+        <div class="question-row">
+          <span class="q-num">6</span>
+          <button type="button" class="audio-play-btn" onclick="speakWord('guitarra', this)">🔊 播放发音</button>
+          <div class="choice-group" data-qid="6">
+            <button type="button" class="choice-pill" onclick="selectChoice(6, 'guitarra', this)">guitarra</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(6, 'gitarra', this)">gitarra</button>
+            <button type="button" class="choice-pill" onclick="selectChoice(6, 'jitarra', this)">jitarra</button>
+          </div>
+          <button type="button" class="check-btn" onclick="checkChoice(6)">Check</button>
+        </div>
+        <div class="feedback" id="fb6"></div>
+      </div>
+    </section>
+
+    <div class="tip">填写姓名并截图整个页面发给老师。</div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <p>Copyright &copy; 2026 <strong>GUO WENJUAN</strong> · 西语A1课程</p>
+  </footer>
+
+  <script>
+    // ====== 1. 主题切换逻辑 ======
+    function applyTheme(theme) {
+      const labelEl = document.getElementById("theme-label");
+      if (theme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        labelEl.textContent = "Oscuro";
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        labelEl.textContent = "Claro";
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const nextTheme = isDark ? "light" : "dark";
+      applyTheme(nextTheme);
+      try {
+        localStorage.setItem("aula-plus-theme", nextTheme);
+      } catch (e) {}
+    }
+
+    if (document.documentElement.getAttribute("data-theme") === "dark") {
+      document.getElementById("theme-label").textContent = "Oscuro";
+    }
+
+    // ====== 2. 西语语音合成引擎 (Web Speech API) ======
+    let currentRate = 1.0;
+    let cachedVoices = [];
+
+    function loadVoices() {
+      if ("speechSynthesis" in window) {
+        cachedVoices = window.speechSynthesis.getVoices();
+      }
+    }
+    loadVoices();
+    if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function setRate(rate, btn) {
+      currentRate = rate;
+      document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function speakWord(text, btnEl) {
+      if (!("speechSynthesis" in window)) {
+        alert("当前浏览器不支持在线语音朗读，请更换新版 Edge 或 Chrome 浏览器。");
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "es-ES";
+      utter.rate = currentRate;
+
+      const voices = cachedVoices.length ? cachedVoices : window.speechSynthesis.getVoices();
+      const esVoice = voices.find(v => v.lang === "es-ES") || voices.find(v => v.lang.startsWith("es"));
+      if (esVoice) utter.voice = esVoice;
+
+      document.querySelectorAll(".is-speaking").forEach(el => el.classList.remove("is-speaking"));
+      if (btnEl) {
+        btnEl.classList.add("is-speaking");
+        utter.onend = () => btnEl.classList.remove("is-speaking");
+        utter.onerror = () => btnEl.classList.remove("is-speaking");
+      }
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    // ====== 3. 变音拼读选择题批改与题解数据 ======
+    const choiceData = {
+      1: { ans: "queso", exp: "发 /k/ 音时，在元音 e, i 前面必须写成 que / qui，其中的 u 不发音；写成 ce 发咬舌音 /θe/。" },
+      2: { ans: "guerra", exp: "发浊辅音 /g/ 时，在元音 e, i 前面必须写成 gue / gui，u 不发音；若写成 gerra，g 遇到 e 就会变音读作 /xe/（喝）。" },
+      3: { ans: "cine", exp: "咬舌音 /θ/ 在元音 e, i 前面使用字母 c；在正统西班牙语拼写中，字母 z 极少与 e, i 组合。" },
+      4: { ans: "pingüino", exp: "在 gui/gue 组合中，如果需要读出 u 的声音 (/gwi/)，必须在 ü 上方加分音符号（两点）。若不加两点，u 则不发音（读作 /gi/）。" },
+      5: { ans: "gente", exp: "字母 G 在 e, i 前面发生变音，发清擦音 /x/（类似中文‘喝’的气音）；guente 则会读成 /gen-te/。" },
+      6: { ans: "guitarra", exp: "吉他读音为 /gi-ta-rra/，/g/ 音遇到 i 需要加入不发音的 u 形成 gui 组合。" }
+    };
+
+    const userSelections = {};
+    const firstAttempt = {};
+
+    function selectChoice(qid, val, btnEl) {
+      userSelections[qid] = val;
+      const group = btnEl.closest(".choice-group");
+      group.querySelectorAll(".choice-pill").forEach(b => b.classList.remove("is-selected"));
+      btnEl.classList.add("is-selected");
+    }
+
+    function checkChoice(qid) {
+      const fbEl = document.getElementById("fb" + qid);
+      const selected = userSelections[qid];
+      const data = choiceData[qid];
+
+      if (!selected) {
+        fbEl.textContent = "⚠️ 请先点击选择一个选项，再按 Check。";
+        fbEl.className = "feedback wrong";
+        return;
+      }
+
+      const isCorrect = (selected === data.ans);
+      if (firstAttempt[qid] === undefined) {
+        firstAttempt[qid] = isCorrect;
+        updateScoreBoard();
+      }
+
+      const group = document.querySelector(`.choice-group[data-qid="${qid}"]`);
+      group.querySelectorAll(".choice-pill").forEach(btn => {
+        btn.classList.remove("is-correct", "is-wrong");
+        if (btn.classList.contains("is-selected")) {
+          btn.classList.add(isCorrect ? "is-correct" : "is-wrong");
+        }
+      });
+
+      if (isCorrect) {
+        fbEl.textContent = `✅ ¡Correcto! 解析：${data.exp}`;
+        fbEl.className = "feedback correct";
+      } else {
+        fbEl.textContent = `❌ 错误，正确答案是：${data.ans}。解析：${data.exp}`;
+        fbEl.className = "feedback wrong";
+      }
+    }
+
+    function updateScoreBoard() {
+      const keys = Object.keys(firstAttempt);
+      const done = keys.length;
+      const correct = keys.filter(k => firstAttempt[k] === true).length;
+      document.getElementById("done-count").textContent = done;
+      document.getElementById("score-count").textContent = correct;
+    }
+  </script>
+
+</body>
+</html>
