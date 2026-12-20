@@ -1123,39 +1123,60 @@ h1 {
 /* =========================================
    9. 响应式适配
    ========================================= */
+/* 1. 平板端适配 (iPad / 小屏幕笔记本) */
 @media (max-width: 960px) {
   .unit-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 760px) {
-  .hero-content {
-    padding: 12px 20px;
+/* 2. 手机端适配 */
+@media (max-width: 768px) {
+  /* 顶部导航：允许换行，菜单居中显示 */
+  .navbar, nav {
+    flex-wrap: wrap;
+    gap: 8px;
   }
+
+  .nav-links {
+    display: flex;             
+    width: 100%;
+    order: 3;                  /* 排在头像和开关下方 */
+    justify-content: center;   /* 菜单项居中 */
+    gap: 16px;                 /* 菜单文字间距 */
+    font-size: 14px;           /* 手机端文字大小 */
+    padding: 6px 0;
+  }
+
+  /* 页面容器与网格：手机端单列排布 */
+  .container {
+    padding: 20px 16px;
+  }
+
+  .unit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* 头部 Hero 区域：整合字体与间距 */
+  .hero-content {
+    position: relative;
+    padding: 24px 16px;
+  }
+
   .hero-logo {
     max-height: 58px;
     margin-bottom: 6px;
   }
+
   .menu-hero h1 {
     font-size: 20px;
   }
-  .hero-subtitle {
-    font-size: 12.5px;
-    max-width: 330px;
-  }
-}
 
-@media (max-width: 640px) {
-  .nav-links {
-    display: none;
+  .hero-subtitle {
+    font-size: 13px;
+    max-width: 320px;
   }
-  .container {
-    padding: 22px 18px;
-  }
-  .unit-grid {
-    grid-template-columns: 1fr;
-  }
+
   .hero-bg-img {
     position: absolute;
     inset: 0;
@@ -1163,9 +1184,5 @@ h1 {
     height: 100%;
     object-fit: cover;
     opacity: 0.45;
-  }
-  .hero-content {
-    position: relative;
-    padding: 26px 16px;
   }
 }
